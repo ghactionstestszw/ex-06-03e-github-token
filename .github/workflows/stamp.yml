@@ -19,3 +19,8 @@ jobs:
           git add stamp.txt
           git commit -m "chore: stamp"
           git push
+
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Stamp $(date -u +%F)" --body "Created by run $GITHUB_RUN_ID"
