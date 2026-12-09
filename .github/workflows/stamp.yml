@@ -1,0 +1,21 @@
+name: Stamp
+
+on: workflow_dispatch
+
+permissions:
+  contents: read                 # deliberately too little
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          date -u +%FT%TZ > stamp.txt
+          git add stamp.txt
+          git commit -m "chore: stamp"
+          git push
