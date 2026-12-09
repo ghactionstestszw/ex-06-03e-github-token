@@ -3,7 +3,7 @@ name: Stamp
 on: workflow_dispatch
 
 permissions:
-  contents: read                 # deliberately too little
+  contents: write
 
 jobs:
   stamp:
