@@ -1,0 +1,26 @@
+name: Make PR
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Branch, commit, PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="bot/pr-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch -c "$branch"
+          echo "$GITHUB_RUN_ID" > bot.txt
+          git add bot.txt
+          git commit -m "chore: bot file"
+          git push -u origin "$branch"
+          gh pr create --fill

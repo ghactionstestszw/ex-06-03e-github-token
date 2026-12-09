@@ -1,0 +1,13 @@
+name: On PR
+
+on: pull_request
+
+permissions: {}
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ACTOR: ${{ github.actor }}
+        run: echo "PR run triggered by $ACTOR"
